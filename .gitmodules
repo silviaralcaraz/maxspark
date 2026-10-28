@@ -1,0 +1,3 @@
+[submodule "maximus"]
+	path = maximus
+	url = https://gitlab.inf.ethz.ch/PUB-SYSTEMS/eth-dataprocessing/Maximus.git
