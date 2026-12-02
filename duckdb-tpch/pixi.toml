@@ -1,0 +1,14 @@
+[workspace]
+channels = ["conda-forge"]
+name = "spark-cpu-tphc"
+platforms = ["linux-aarch64"]
+version = "0.1.0"
+
+[tasks]
+bench = "python bench_tpch.py"
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+duckdb = "==2.0.0"

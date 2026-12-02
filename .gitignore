@@ -1,0 +1,9 @@
+.DS_Store
+
+# Local Python virtual environments and bytecode
+.venv/
+__pycache__/
+*.pyc
+
+# Local Pixi environments
+.pixi/

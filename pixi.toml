@@ -1,0 +1,46 @@
+[workspace]
+channels = ["conda-forge"]
+name = "spark-allocation-artifacts"
+platforms = ["linux-aarch64", "osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+plot-paper-sf30 = "python plot-generators/plot_memory_pool.py --four-engines --exclude-maximus-cpu --statistic best --annotate-speedups --output-dir figures"
+plot-cost-model-per-query = "python plot-generators/plot_reuse_threshold_bars.py"
+plot-summed-kernel-time = "python plot-generators/plot_summed_kernel_time_sf30_sf100.py --speedups"
+plot-kernel-time-by-operator = "python plot-generators/plot_kernel_time_by_operator.py"
+plot-kernel-time-duckdb = "python plot-generators/plot_kernel_time_by_operator_duckdb.py"
+plot-maximus-executor-shares = "python plot-generators/plot_maximus_executor_transfer_shares.py"
+plot-explicit-copy-panel = "python plot-generators/plot_explicit_copy_panel.py"
+plot-gpu-microbenchmarks = "python plot-generators/plot_gpu_microbenchmarks.py --one-figure"
+plot-full-buffer-pointer-chase = "python plot-generators/plot_full_buffer_pointer_chase.py --mode-vertical --bandwidth-scale log"
+
+[tasks.figures]
+depends-on = [
+    "plot-paper-sf30",
+    "plot-cost-model-per-query",
+    "plot-summed-kernel-time",
+    "plot-kernel-time-by-operator",
+    "plot-kernel-time-duckdb",
+    "plot-maximus-executor-shares",
+    "plot-explicit-copy-panel",
+    "plot-gpu-microbenchmarks",
+    "plot-full-buffer-pointer-chase",
+]
+
+[dependencies]
+python = "3.12.*"
+
+[pypi-dependencies]
+pandas = "==3.1.2"
+
+[target.linux-aarch64.pypi-dependencies]
+duckdb = "==2.0.0"
+matplotlib = "==3.11.2"
+
+[target.osx-arm64.dependencies]
+matplotlib-base = "==3.11.2"
+numpy = "==2.5.4"
+
+[target.osx-arm64.pypi-dependencies]
+duckdb = "==2.0.0"
