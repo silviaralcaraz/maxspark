@@ -2,6 +2,37 @@
 
 Artifacts of the paper "Not Only Big Memory GPUs: Efficient Data Analytics on Resource-Constrained GPUs".
 
+## Clone the repository
+
+Clone this repository together with its code submodules:
+
+```bash
+git clone --recurse-submodules https://github.com/silviaralcaraz/maxspark.git
+cd maxspark
+```
+
+Initialize the submodules from the repository root:
+
+```bash
+git submodule update --init --recursive
+```
+
+The `maximus` submodule is pinned to commit
+[`a4e4eab90652cf95cfb1a0b8e5ee306780495dcb`](https://gitlab.inf.ethz.ch/PUB-SYSTEMS/eth-dataprocessing/Maximus/-/tree/a4e4eab90652cf95cfb1a0b8e5ee306780495dcb),
+the revision used for the paper's experiments.
+
+The `spark-mem-microbench` submodule tracks the
+[`vldb2027` branch](https://github.com/silviaralcaraz/spark-mem-microbench/tree/vldb2027).
+Git initially checks out the commit recorded in this artifact repository. To get
+the latest version of `vldb2027`, run the following command after cloning and
+whenever you want to update the microbenchmark code:
+
+```bash
+git submodule update --init --remote spark-mem-microbench
+```
+
+This updates only `spark-mem-microbench`. Maximus stays at its pinned revision.
+
 ## Structure of the Artifacts
 
 - `spark-mem-microbench` provides the microbenchmark source code and campaign scripts for measuring memory allocation, sequential and random GPU access, and explicit CPU–GPU copies.
