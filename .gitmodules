@@ -2,3 +2,7 @@
 	path = maximus
 	url = https://gitlab.inf.ethz.ch/PUB-SYSTEMS/eth-dataprocessing/Maximus.git
     # Pinned revision: https://gitlab.inf.ethz.ch/PUB-SYSTEMS/eth-dataprocessing/Maximus/-/tree/a4e4eab90652cf95cfb1a0b8e5ee306780495dcb
+[submodule "spark-mem-microbench"]
+	path = spark-mem-microbench
+	url = https://github.com/silviaralcaraz/spark-mem-microbench.git
+	branch = vldb2027
